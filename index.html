@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="어선거래 - 대한민국 No.1 어선 매매 전문 플랫폼. 어선 매도·매수·정보를 한 곳에서 편리하게.">
+<title>어선거래 | 대한민국 어선 매매 전문 플랫폼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --deep: #132040;
+    --mid: #1E3358;
+    --accent: #1B8CE3;
+    --gold: #D4A853;
+    --light: #EAF3FB;
+    --white: #FFFFFF;
+    --text-muted: rgba(255,255,255,0.65);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(27,140,227,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(212,168,83,0.08) 0%, transparent 60%),
+      linear-gradient(175deg, #0A1628 0%, #0D1F3C 50%, #091525 100%);
+  }
+
+  /* Ocean wave SVG background */
+  .wave-wrap {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    pointer-events: none;
+    opacity: 0.18;
+  }
+
+  /* Grid overlay */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(27,140,227,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27,140,227,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,168,83,0.4);
+    padding: 6px 18px;
+    border-radius: 40px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .cta-wrap {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 16px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-main:hover { background: #1478C8; transform: translateY(-2px); }
+  .btn-main:active { transform: translateY(0); }
+
+  .btn-sec {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 16px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn-sec:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+  .arrow-icon { font-size: 1.1em; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    animation: fadeUp 1s 0.8s ease both;
+    z-index: 2;
+  }
+  .scroll-dot {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollLine 1.8s infinite;
+  }
+
+  /* ── STATS BAR ── */
+  .stats {
+    background: var(--deep);
+    border-top: 1px solid rgba(27,140,227,0.15);
+    border-bottom: 1px solid rgba(27,140,227,0.15);
+    padding: 2.5rem 2rem;
+  }
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 6rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 3.5rem;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .feat-card {
+    background: var(--deep);
+    border: 1px solid rgba(27,140,227,0.12);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feat-card:hover { border-color: rgba(27,140,227,0.4); transform: translateY(-4px); }
+  .feat-icon {
+    width: 48px; height: 48px;
+    background: rgba(27,140,227,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+  }
+  .feat-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .feat-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    margin: 0 2rem 6rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--mid) 0%, #0f2a50 100%);
+    border: 1px solid rgba(27,140,227,0.2);
+    padding: 5rem 3rem;
+    text-align: center;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(27,140,227,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-section p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollLine {
+    0%   { transform: scaleY(1); transform-origin: top; }
+    50%  { transform: scaleY(0); transform-origin: top; }
+    51%  { transform: scaleY(0); transform-origin: bottom; }
+    100% { transform: scaleY(1); transform-origin: bottom; }
+  }
+
+  /* ── REDIRECT OVERLAY ── */
+  #overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,22,40,0.92);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-size: 1.1rem;
+    backdrop-filter: blur(6px);
+  }
+  #overlay.active { display: flex; }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(27,140,227,0.25);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- Redirect overlay -->
+<div id="overlay">
+  <div class="spinner"></div>
+  <p>어선거래 사이트로 이동 중...</p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Ocean Wave -->
+  <div class="wave-wrap">
+    <svg viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
+      <path d="M0,80 C240,160 480,0 720,80 C960,160 1200,0 1440,80 L1440,200 L0,200 Z" fill="#1B8CE3"/>
+      <path d="M0,120 C320,40 640,180 960,100 C1120,60 1280,140 1440,100 L1440,200 L0,200 Z" fill="#1B8CE3" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <span class="badge">🚢 대한민국 어선 매매 전문</span>
+    <h1 class="hero-title">
+      어선 사고팔 때,<br><em>어선거래</em>에서 시작하세요
+    </h1>
+    <p class="hero-sub">
+      어선 매도·매수·관련 정보를 한 곳에서.<br>
+      전국 어선 매물 정보와 전문 중개 서비스를 제공합니다.
+    </p>
+    <div class="cta-wrap">
+      <a href="https://www.xn--v69ap5sduh6ve.kr/main/openMainView.do" class="btn-main" onclick="goSite(event)">
+        어선거래 바로가기 <span class="arrow-icon">→</span>
+      </a>
+      <a href="https://www.xn--v69ap5sduh6ve.kr/main/openMainView.do" class="btn-sec" onclick="goSite(event)">
+        매물 목록 보기
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <span class="stat-num">5,000+</span>
+      <span class="stat-label">등록 어선 매물</span>
+    </div>
+    <div>
+      <span class="stat-num">15년+</span>
+      <span class="stat-label">어선거래 전문 경력</span>
+    </div>
+    <div>
+      <span class="stat-num">전국</span>
+      <span class="stat-label">항구·포구 네트워크</span>
+    </div>
+    <div>
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">매물 정보 업데이트</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <span class="section-label">서비스 안내</span>
+  <h2 class="section-title">어선거래, 이런 서비스를<br>제공합니다</h2>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">⚓</div>
+      <h3 class="feat-title">어선 매도</h3>
+      <p class="feat-desc">보유하신 어선을 빠르고 안전하게 판매하세요. 전문 중개로 최적의 거래를 연결해 드립니다.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🛥️</div>
+      <h3 class="feat-title">어선 매수</h3>
+      <p class="feat-desc">다양한 어선 매물을 비교하고 원하는 조건의 어선을 찾아보세요. 전국 매물 정보를 한눈에.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📋</div>
+      <h3 class="feat-title">어선 관련 정보</h3>
+      <p class="feat-desc">어선 등록, 면허, 검사, 보험 등 거래에 필요한 모든 정보와 서류 안내를 제공합니다.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🤝</div>
+      <h3 class="feat-title">전문 중개 서비스</h3>
+      <p class="feat-desc">경험 많은 어선 전문 중개사가 안전한 거래를 도와드립니다. 계약부터 이전까지 완벽 지원.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💰</div>
+      <h3 class="feat-title">시세 정보</h3>
+      <p class="feat-desc">어종별·톤수별 최신 시세를 확인하고 합리적인 가격에 거래하세요.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📞</div>
+      <h3 class="feat-title">1:1 상담</h3>
+      <p class="feat-desc">어선 거래에 대한 궁금한 점을 전문 상담사에게 바로 문의하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>지금 바로 어선거래를<br>시작해보세요</h2>
+  <p>대한민국 어선 매매의 시작과 끝, 어선거래에서 만나세요.</p>
+  <a href="https://www.xn--v69ap5sduh6ve.kr/main/openMainView.do" class="btn-main" onclick="goSite(event)" style="font-size:1.05rem; padding: 18px 48px;">
+    어선거래 홈페이지 바로가기 →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 어선거래 (어선거래.kr) · <a href="https://www.xn--v69ap5sduh6ve.kr/main/openMainView.do">www.어선거래.kr</a></p>
+  <p style="margin-top:8px; font-size:0.8rem;">어선 매도 · 어선 매수 · 어선관련정보 · 이용안내</p>
+</footer>
+
+<script>
+function goSite(e) {
+  e.preventDefault();
+  var overlay = document.getElementById('overlay');
+  overlay.classList.add('active');
+  setTimeout(function() {
+    window.location.href = 'https://www.xn--v69ap5sduh6ve.kr/main/openMainView.do';
+  }, 1200);
+}
+</script>
+</body>
+</html>
